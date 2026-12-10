@@ -126,9 +126,21 @@ export function initCart(): void {
     if (!li) return;
     const id = li.dataset.id!;
     const qty = cart.find((l) => l.id === id)?.qty ?? 0;
-    if (target.closest('[data-line-inc]')) update(setQty(cart, id, qty + 1));
-    else if (target.closest('[data-line-dec]')) update(setQty(cart, id, qty - 1));
-    else if (target.closest('[data-line-remove]')) update(removeItem(cart, id));
+    const control = target.closest<HTMLElement>('[data-line-inc], [data-line-dec], [data-line-remove]');
+    if (!control) return;
+    const siblingId = (li.nextElementSibling ?? li.previousElementSibling) as HTMLElement | null;
+
+    if (control.matches('[data-line-inc]')) update(setQty(cart, id, qty + 1));
+    else if (control.matches('[data-line-dec]')) update(setQty(cart, id, qty - 1));
+    else update(removeItem(cart, id));
+
+    // render() membangun ulang baris; kembalikan fokus agar pengguna keyboard tidak kehilangan posisi.
+    const attr = [...control.attributes].find((a) => a.name.startsWith('data-line-'))!.name;
+    const same = dialog.querySelector<HTMLElement>(`li[data-id="${id}"] [${attr}]`);
+    const next = siblingId?.dataset.id
+      ? dialog.querySelector<HTMLElement>(`li[data-id="${siblingId.dataset.id}"] [data-line-remove]`)
+      : null;
+    (same ?? next ?? dialog.querySelector<HTMLElement>('[data-cart-close]'))?.focus();
   });
 
   // Buka / tutup
@@ -151,11 +163,20 @@ export function initCart(): void {
   const addressField = $('[data-address-field]', form)!;
   const noteCount = $('[data-note-count]', dialog)!;
   const note = form.elements.namedItem('note') as HTMLTextAreaElement;
-  form.addEventListener('change', () => {
+  const syncAddress = () => {
     addressField.hidden = new FormData(form).get('method') !== 'delivery';
-  });
-  note.addEventListener('input', () => {
+  };
+  const syncNoteCount = () => {
     noteCount.textContent = `${note.value.length}/${NOTE_MAX}`;
+  };
+  form.addEventListener('change', syncAddress);
+  note.addEventListener('input', syncNoteCount);
+  // Browser bisa memulihkan isian form setelah reload/back: samakan tampilan dengan state itu.
+  syncAddress();
+  syncNoteCount();
+  window.addEventListener('pageshow', () => {
+    syncAddress();
+    syncNoteCount();
   });
 
   form.addEventListener('submit', (e) => {

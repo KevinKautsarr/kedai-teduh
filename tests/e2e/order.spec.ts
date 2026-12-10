@@ -126,6 +126,51 @@ test('penghitung catatan', async ({ page }) => {
   await expect(drawer(page).locator('[data-note-count]')).toHaveText('5/200');
 });
 
+test('keyboard: fokus tetap di stepper drawer', async ({ page }) => {
+  await page.goto('/');
+  await card(page, 'americano').locator('[data-add-to-cart]').click();
+  await openBtn(page).click();
+  const inc = drawer(page).locator('li[data-id=americano] [data-line-inc]');
+  await inc.focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Enter');
+  await expect(drawer(page).locator('li[data-id=americano] [data-line-qty]')).toHaveText('3');
+  await expect(inc).toBeFocused();
+  // menghapus baris terakhir memindahkan fokus ke dalam drawer, bukan ke <body>
+  await drawer(page).locator('li[data-id=americano] [data-line-remove]').focus();
+  await page.keyboard.press('Enter');
+  const inDialog = await page.evaluate(() => !!document.activeElement?.closest('#cart-drawer'));
+  expect(inDialog).toBe(true);
+});
+
+test('state form yang dipulihkan browser tersinkron saat init', async ({ page }) => {
+  // Meniru pemulihan form: radio "Antar" dan catatan sudah terisi sebelum skrip berjalan.
+  await page.addInitScript(() => {
+    const obs = new MutationObserver(() => {
+      const r = document.querySelector<HTMLInputElement>('input[name=method][value=delivery]');
+      const n = document.querySelector<HTMLTextAreaElement>('textarea[name=note]');
+      if (r && n) {
+        r.checked = true;
+        n.value = 'abc';
+        obs.disconnect();
+      }
+    });
+    obs.observe(document, { subtree: true, childList: true });
+  });
+  await page.goto('/');
+  await card(page, 'americano').locator('[data-add-to-cart]').click();
+  await openBtn(page).click();
+  await expect(drawer(page).locator('[data-address-field]')).toBeVisible();
+  await expect(drawer(page).locator('[data-note-count]')).toHaveText('3/200');
+});
+
+test('nama aksesibel tombol keranjang memuat jumlah', async ({ page }) => {
+  await page.goto('/');
+  await card(page, 'americano').locator('[data-add-to-cart]').click();
+  await card(page, 'americano').locator('[data-qty-inc]').click();
+  await expect(openBtn(page)).toHaveAccessibleName(/2 item di keranjang/);
+});
+
 test('hapus item dari drawer', async ({ page }) => {
   await page.goto('/');
   await card(page, 'americano').locator('[data-add-to-cart]').click();
