@@ -1,0 +1,151 @@
+---
+import Icon from './ui/Icon.astro';
+import Button from './ui/Button.astro';
+import { NOTE_MAX } from '../lib/whatsapp';
+
+const field =
+  'w-full min-h-11 rounded-control border border-line bg-surface px-3 py-2 text-ink placeholder:text-muted/70 focus:border-daun';
+const errorCls = 'mt-1 text-sm font-medium text-err';
+---
+
+<dialog
+  id="cart-drawer"
+  aria-labelledby="cart-title"
+  class="fixed inset-x-0 bottom-0 top-auto m-0 flex max-h-[90vh] w-full max-w-none flex-col rounded-t-card bg-surface p-0 text-ink shadow-card-hover backdrop:bg-ink/40 not-open:hidden md:inset-y-0 md:left-auto md:right-0 md:h-full md:max-h-none md:w-[420px] md:rounded-none md:rounded-l-card"
+>
+  <div class="flex items-center justify-between border-b border-line-soft px-5 py-3">
+    <h2 id="cart-title" class="text-xl">Keranjangmu</h2>
+    <button
+      type="button"
+      data-cart-close
+      aria-label="Tutup keranjang"
+      class="grid size-11 place-items-center rounded-pill hover:bg-daun-50"
+    >
+      <Icon name="x" />
+    </button>
+  </div>
+
+  <div class="flex-1 overflow-y-auto px-5 py-4">
+    <div data-cart-empty hidden class="flex flex-col items-center gap-3 py-10 text-center">
+      <span class="grid size-16 place-items-center rounded-pill bg-daun-50 text-daun">
+        <Icon name="cart" size={28} />
+      </span>
+      <p class="font-display text-lg">Keranjangmu masih kosong.</p>
+      <p class="text-sm text-muted">Pilih kopi atau camilan favoritmu dulu, ya.</p>
+      <Button href="#menu" variant="outline" data-cart-close>Lihat Menu</Button>
+    </div>
+
+    <div data-cart-filled hidden>
+      <p data-error-for="cart" role="alert" hidden class={errorCls}></p>
+      <ul data-cart-lines class="divide-y divide-line-soft"></ul>
+
+      <div class="mt-2 flex items-center justify-between border-t border-line-soft pt-3 font-semibold">
+        <span>Subtotal</span>
+        <span data-cart-subtotal class="tabular-nums">Rp 0</span>
+      </div>
+
+      <form data-order-form id="order-form" novalidate class="mt-6 flex flex-col gap-4">
+        <div>
+          <label for="customer-name" class="mb-1 block text-sm font-semibold">Nama</label>
+          <input id="customer-name" name="customer-name" autocomplete="name" class={field} placeholder="Nama kamu" />
+          <p data-error-for="name" role="alert" hidden class={errorCls}></p>
+        </div>
+
+        <fieldset>
+          <legend class="mb-1 text-sm font-semibold">Metode</legend>
+          <div class="grid grid-cols-2 gap-1 rounded-pill bg-cream p-1">
+            <label
+              class="flex min-h-11 cursor-pointer items-center justify-center rounded-pill text-sm font-semibold text-muted has-checked:bg-surface has-checked:text-daun has-checked:shadow-card has-focus-visible:outline-3 has-focus-visible:outline-daun"
+            >
+              <input type="radio" name="method" value="pickup" checked class="sr-only" />
+              Ambil di tempat
+            </label>
+            <label
+              class="flex min-h-11 cursor-pointer items-center justify-center rounded-pill text-sm font-semibold text-muted has-checked:bg-surface has-checked:text-daun has-checked:shadow-card has-focus-visible:outline-3 has-focus-visible:outline-daun"
+            >
+              <input type="radio" name="method" value="delivery" class="sr-only" />
+              Antar
+            </label>
+          </div>
+        </fieldset>
+
+        <div data-address-field hidden>
+          <label for="address" class="mb-1 block text-sm font-semibold">Alamat pengantaran</label>
+          <textarea id="address" name="address" rows="2" autocomplete="street-address" class={field}></textarea>
+          <p data-error-for="address" role="alert" hidden class={errorCls}></p>
+        </div>
+
+        <div>
+          <div class="mb-1 flex items-baseline justify-between">
+            <label for="note" class="text-sm font-semibold">Catatan <span class="font-normal text-muted">(opsional)</span></label>
+            <span data-note-count class="text-xs tabular-nums text-muted">0/{NOTE_MAX}</span>
+          </div>
+          <textarea
+            id="note"
+            name="note"
+            rows="2"
+            maxlength={NOTE_MAX}
+            class={field}
+            placeholder="Contoh: less sugar, tanpa es"></textarea>
+          <p data-error-for="note" role="alert" hidden class={errorCls}></p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div data-cart-footer hidden class="border-t border-line-soft px-5 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4">
+    <button
+      type="submit"
+      form="order-form"
+      data-order-submit
+      class="inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-pill bg-daun font-semibold text-white transition duration-200 ease-out-soft hover:bg-ink"
+    >
+      <Icon name="whatsapp" />
+      Pesan via WhatsApp
+    </button>
+    <p class="mt-2 text-center text-xs text-muted">Pesananmu akan terbuka di WhatsApp, siap dikirim.</p>
+  </div>
+</dialog>
+
+<div
+  data-cart-bar
+  hidden
+  class="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t border-line-soft bg-surface px-5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 shadow-card-hover md:hidden"
+>
+  <span data-cart-bar-label class="font-semibold tabular-nums">0 item · Rp 0</span>
+  <button
+    type="button"
+    data-cart-open
+    aria-controls="cart-drawer"
+    aria-expanded="false"
+    class="inline-flex min-h-11 items-center gap-2 rounded-pill bg-daun px-5 text-sm font-semibold text-white"
+  >
+    Lihat Keranjang
+  </button>
+</div>
+
+<template id="cart-line-template">
+  <li class="flex items-center gap-3 py-3">
+    <div class="min-w-0 flex-1">
+      <p data-line-name class="truncate font-semibold"></p>
+      <p data-line-total class="text-sm tabular-nums text-muted"></p>
+    </div>
+    <div class="inline-flex items-center rounded-pill border border-line">
+      <button type="button" data-line-dec class="grid size-11 place-items-center rounded-pill text-daun hover:bg-daun-50">
+        <Icon name="minus" size={16} />
+      </button>
+      <output data-line-qty class="min-w-6 text-center font-semibold tabular-nums"></output>
+      <button type="button" data-line-inc class="grid size-11 place-items-center rounded-pill text-daun hover:bg-daun-50">
+        <Icon name="plus" size={16} />
+      </button>
+    </div>
+    <button type="button" data-line-remove class="grid size-11 place-items-center rounded-pill text-muted hover:bg-daun-50 hover:text-err">
+      <Icon name="x" size={18} />
+    </button>
+  </li>
+</template>
+
+<script>
+  import { initCart } from '../scripts/cart-ui';
+  initCart();
+</script>

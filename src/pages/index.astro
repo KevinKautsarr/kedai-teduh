@@ -1,11 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
 import MenuSection from '../components/MenuSection.astro';
+import CartDrawer from '../components/CartDrawer.astro';
 import { site } from '../config/site';
 ---
 
 <Base title={`${site.name} — ${site.tagline}`} description={site.description}>
+  <Header />
   <main>
     <MenuSection />
   </main>
+  <CartDrawer />
 </Base>

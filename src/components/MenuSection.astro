@@ -8,6 +8,11 @@ const order = new Map(CATEGORIES.map((c, i) => [c, i]));
 const items = (await getCollection('menu'))
   .map((e) => e.data)
   .sort((a, b) => order.get(a.category)! - order.get(b.category)!);
+
+// Data minimal untuk keranjang di klien (MenuRef[]).
+const menuJson = JSON.stringify(
+  items.map(({ id, name, price, available }) => ({ id, name, price, available })),
+).replace(/</g, '\\u003c');
 ---
 
 <section id="menu" class="scroll-mt-20 py-14 md:py-20" aria-labelledby="menu-title">
@@ -43,6 +48,8 @@ const items = (await getCollection('menu'))
     </div>
   </div>
 </section>
+
+<script type="application/json" id="menu-data" set:html={menuJson} is:inline />
 
 <script>
   import { initMenuFilter } from '../scripts/menu-filter';

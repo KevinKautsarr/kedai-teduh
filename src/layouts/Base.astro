@@ -22,7 +22,7 @@ const { title, description } = Astro.props;
     <meta name="description" content={description} />
     <slot name="head" />
   </head>
-  <body>
+  <body class="has-[[data-cart-bar]:not([hidden])]:pb-20 md:has-[[data-cart-bar]:not([hidden])]:pb-0">
     <slot />
   </body>
 </html>

@@ -1,0 +1,26 @@
+---
+import Logo from './ui/Logo.astro';
+import Icon from './ui/Icon.astro';
+---
+
+<header class="sticky top-0 z-30 h-16 border-b border-line-soft bg-cream/95 backdrop-blur">
+  <div class="mx-auto flex h-full max-w-[1200px] items-center justify-between gap-4 px-5 md:px-8">
+    <Logo />
+    <button
+      type="button"
+      data-cart-open
+      aria-controls="cart-drawer"
+      aria-expanded="false"
+      class="relative inline-flex min-h-11 items-center gap-2 rounded-pill px-3 font-semibold text-ink hover:bg-daun-50"
+    >
+      <Icon name="cart" size={22} />
+      <span class="sr-only md:not-sr-only">Keranjang</span>
+      <span
+        data-cart-count
+        aria-label="item di keranjang"
+        class="grid min-w-6 place-items-center rounded-pill bg-senja px-1.5 text-xs font-bold tabular-nums text-ink"
+        >0</span
+      >
+    </button>
+  </div>
+</header>
