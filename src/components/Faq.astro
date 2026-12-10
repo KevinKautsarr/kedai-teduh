@@ -1,0 +1,48 @@
+---
+import Icon from './ui/Icon.astro';
+
+const faqs = [
+  {
+    q: 'Bagaimana cara memesan?',
+    a: 'Tambahkan menu ke keranjang, isi nama dan metode pengambilan, lalu tekan "Pesan via WhatsApp". Pesananmu akan terbuka di WhatsApp dan tinggal dikirim.',
+  },
+  {
+    q: 'Apakah bisa diantar?',
+    a: 'Bisa. Pilih "Antar" di keranjang dan tulis alamatmu. Ongkos kirim kami konfirmasi lewat WhatsApp sesuai jarak.',
+  },
+  {
+    q: 'Pembayarannya bagaimana?',
+    a: 'Untuk ambil di tempat, bayar di kasir (tunai atau QRIS). Untuk pesan antar, kami kirim detail pembayaran lewat WhatsApp.',
+  },
+  {
+    q: 'Apakah ada pilihan tanpa susu atau kurang manis?',
+    a: 'Ada. Tulis saja di kolom catatan, misalnya "susu oat" atau "less sugar". Barista kami siap menyesuaikan.',
+  },
+  {
+    q: 'Bisa reservasi tempat untuk acara kecil?',
+    a: 'Bisa untuk rombongan hingga 15 orang. Hubungi kami lewat WhatsApp minimal dua hari sebelumnya.',
+  },
+];
+---
+
+<section id="faq" class="scroll-mt-20 bg-surface py-14 md:py-20" aria-labelledby="faq-title">
+  <div class="mx-auto max-w-[800px] px-5 md:px-8">
+    <p class="text-sm font-semibold uppercase tracking-widest text-bata">FAQ</p>
+    <h2 id="faq-title" class="mt-2 text-3xl md:text-4xl">Yang sering ditanyakan</h2>
+    <div class="mt-8 divide-y divide-line-soft border-y border-line-soft">
+      {
+        faqs.map(({ q, a }) => (
+          <details class="group">
+            <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold [&::-webkit-details-marker]:hidden">
+              {q}
+              <span class="shrink-0 text-daun transition-transform duration-200 ease-out-soft group-open:rotate-45">
+                <Icon name="plus" />
+              </span>
+            </summary>
+            <p class="max-w-[65ch] pb-5 text-muted">{a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

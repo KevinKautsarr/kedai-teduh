@@ -1,26 +1,109 @@
 ---
 import Logo from './ui/Logo.astro';
 import Icon from './ui/Icon.astro';
+
+const links = [
+  { href: '#menu', label: 'Menu' },
+  { href: '#tentang', label: 'Tentang' },
+  { href: '#lokasi', label: 'Lokasi' },
+  { href: '#faq', label: 'FAQ' },
+];
 ---
 
-<header class="sticky top-0 z-30 h-16 border-b border-line-soft bg-cream/95 backdrop-blur">
+<header
+  class="sticky top-0 z-30 h-16 border-b border-transparent transition-colors duration-200 ease-out-soft data-scrolled:border-line-soft data-scrolled:bg-cream/95 data-scrolled:backdrop-blur"
+>
   <div class="mx-auto flex h-full max-w-[1200px] items-center justify-between gap-4 px-5 md:px-8">
     <Logo />
-    <button
-      type="button"
-      data-cart-open
-      aria-controls="cart-drawer"
-      aria-expanded="false"
-      class="relative inline-flex min-h-11 items-center gap-2 rounded-pill px-3 font-semibold text-ink hover:bg-daun-50"
-    >
-      <Icon name="cart" size={22} />
-      <span class="sr-only md:not-sr-only">Keranjang</span>
-      <span
-        data-cart-count
-        aria-label="item di keranjang"
-        class="grid min-w-6 place-items-center rounded-pill bg-senja px-1.5 text-xs font-bold tabular-nums text-ink"
-        >0</span
+
+    <nav aria-label="Navigasi utama" class="hidden md:block">
+      <ul class="flex items-center gap-1">
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href} class="inline-flex min-h-11 items-center rounded-pill px-4 font-medium hover:bg-daun-50">
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-1">
+      <button
+        type="button"
+        data-cart-open
+        aria-controls="cart-drawer"
+        aria-expanded="false"
+        class="relative inline-flex min-h-11 items-center gap-2 rounded-pill px-3 font-semibold text-ink hover:bg-daun-50"
       >
-    </button>
+        <Icon name="cart" size={22} />
+        <span class="sr-only md:not-sr-only">Keranjang</span>
+        <span
+          data-cart-count
+          aria-label="item di keranjang"
+          class="grid min-w-6 place-items-center rounded-pill bg-senja px-1.5 text-xs font-bold tabular-nums text-ink"
+          >0</span
+        >
+      </button>
+
+      <button
+        type="button"
+        data-nav-toggle
+        aria-controls="nav-panel"
+        aria-expanded="false"
+        aria-label="Buka navigasi"
+        class="grid size-11 place-items-center rounded-pill hover:bg-daun-50 md:hidden"
+      >
+        <Icon name="menu" size={22} />
+      </button>
+    </div>
   </div>
+
+  <nav
+    id="nav-panel"
+    data-nav-panel
+    hidden
+    aria-label="Navigasi"
+    class="border-b border-line-soft bg-cream px-5 pb-4 shadow-card md:hidden"
+  >
+    <ul class="flex flex-col">
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href} class="flex min-h-12 items-center border-b border-line-soft font-display text-lg">
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
 </header>
+
+<script>
+  const header = document.querySelector('header')!;
+  const toggle = header.querySelector<HTMLButtonElement>('[data-nav-toggle]')!;
+  const panel = header.querySelector<HTMLElement>('[data-nav-panel]')!;
+
+  const onScroll = () => header.toggleAttribute('data-scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const setOpen = (open: boolean) => {
+    panel.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Tutup navigasi' : 'Buka navigasi');
+  };
+  toggle.addEventListener('click', () => setOpen(panel.hidden));
+  panel.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !panel.hidden) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+</script>

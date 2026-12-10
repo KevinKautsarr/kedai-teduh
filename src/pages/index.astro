@@ -1,15 +1,30 @@
 ---
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
 import MenuSection from '../components/MenuSection.astro';
+import About from '../components/About.astro';
+import Location from '../components/Location.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
 import CartDrawer from '../components/CartDrawer.astro';
 import { site } from '../config/site';
 ---
 
 <Base title={`${site.name} — ${site.tagline}`} description={site.description}>
+  <a
+    href="#menu"
+    class="sr-only z-50 rounded-pill bg-daun px-4 py-2 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+    >Langsung ke menu</a
+  >
   <Header />
   <main>
+    <Hero />
     <MenuSection />
+    <About />
+    <Location />
+    <Faq />
   </main>
+  <Footer />
   <CartDrawer />
 </Base>

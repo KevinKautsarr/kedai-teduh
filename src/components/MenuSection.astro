@@ -7,7 +7,12 @@ import { CATEGORIES, CATEGORY_LABELS } from '../content.config';
 const order = new Map(CATEGORIES.map((c, i) => [c, i]));
 const items = (await getCollection('menu'))
   .map((e) => e.data)
-  .sort((a, b) => order.get(a.category)! - order.get(b.category)!);
+  .sort(
+    (a, b) =>
+      order.get(a.category)! - order.get(b.category)! ||
+      Number(b.tags.includes('Best Seller')) - Number(a.tags.includes('Best Seller')) ||
+      Number(b.available) - Number(a.available),
+  );
 
 // Data minimal untuk keranjang di klien (MenuRef[]).
 const menuJson = JSON.stringify(
