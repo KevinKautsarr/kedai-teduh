@@ -37,3 +37,6 @@ desktop.ini
 
 # workspace kerja Claude (rencana/ledger sementara)
 .superpowers/
+
+# foto mentah dari Gemini (input npm run photos)
+photos-raw/
