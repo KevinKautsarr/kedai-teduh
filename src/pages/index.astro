@@ -1,16 +1,19 @@
 ---
+import Base from '../layouts/Base.astro';
+import Button from '../components/ui/Button.astro';
+import Chip from '../components/ui/Chip.astro';
+import Logo from '../components/ui/Logo.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base title="Kedai Teduh" description="Ruang teduh untuk kopi yang jujur.">
+  <main class="mx-auto max-w-[1200px] px-5 py-14 md:px-8">
+    <Logo />
+    <h1 class="mt-8 text-display">Ruang teduh untuk kopi yang jujur.</h1>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <Button href="#menu">Lihat Menu</Button>
+      <Button variant="outline" href="#lokasi">Lokasi</Button>
+      <Chip active>Semua</Chip>
+      <Chip>Kopi</Chip>
+    </div>
+  </main>
+</Base>

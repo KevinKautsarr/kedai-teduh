@@ -1,0 +1,21 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = { active?: boolean; class?: string } & Omit<HTMLAttributes<'button'>, 'class'>;
+
+const { active = false, class: className, ...rest } = Astro.props;
+---
+
+<button
+  type="button"
+  aria-pressed={active ? 'true' : 'false'}
+  class:list={[
+    'shrink-0 min-h-11 px-4 rounded-pill border text-sm font-medium transition duration-200 ease-out-soft',
+    'border-line-soft bg-surface text-ink hover:border-line',
+    'aria-pressed:border-daun-50 aria-pressed:bg-daun-50 aria-pressed:text-daun',
+    className,
+  ]}
+  {...rest}
+>
+  <slot />
+</button>

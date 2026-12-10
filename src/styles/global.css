@@ -1,1 +1,61 @@
 @import "tailwindcss";
+
+@theme {
+  --color-cream: #F6EFE4;
+  --color-surface: #FFFBF5;
+  --color-ink: #2B211C;
+  --color-muted: #6B5B50;
+  --color-daun: #2F5D50;
+  --color-daun-50: #E3EDE8;
+  --color-bata: #A8502E;
+  --color-senja: #E9C46A;
+  --color-line: #8A7B6E;
+  --color-line-soft: #E6DACB;
+  --color-ok: #2E7D4F;
+  --color-err: #B3261E;
+
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+
+  --radius-card: 1.25rem;
+  --radius-control: 0.75rem;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 1px 2px rgb(43 33 28 / .06), 0 8px 24px rgb(43 33 28 / .06);
+  --shadow-card-hover: 0 2px 4px rgb(43 33 28 / .08), 0 14px 32px rgb(43 33 28 / .10);
+
+  --ease-out-soft: cubic-bezier(.2, .8, .2, 1);
+
+  --text-display: clamp(2.25rem, 1.5rem + 3.5vw, 4rem);
+
+  --animate-bump: bump 200ms var(--ease-out-soft);
+  @keyframes bump {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream text-ink font-sans leading-[1.6] antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display font-semibold leading-[1.15];
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-daun);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
