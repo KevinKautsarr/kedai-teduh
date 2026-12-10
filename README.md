@@ -5,6 +5,8 @@
 
 **Kedai Teduh adalah bisnis fiktif untuk keperluan portofolio.**
 
+![Astro](https://img.shields.io/badge/Astro-7-2F5D50) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-2F5D50) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-2F5D50) ![Lighthouse](https://img.shields.io/badge/Lighthouse-100-2E7D4F) ![License: MIT](https://img.shields.io/badge/License-MIT-A8502E)
+
 ![Tampilan desktop](docs/screenshots/desktop-hero.webp)
 
 | Menu | Keranjang | Mobile |
@@ -91,3 +93,9 @@ tests/unit               Vitest
 tests/e2e                Playwright (desktop + Pixel 7)
 docs/superpowers         spesifikasi & rencana implementasi
 ```
+
+## Lisensi
+
+Kode di repo ini dirilis di bawah [Lisensi MIT](LICENSE) — © 2026 KevinKautsarr. Kamu bebas memakai, mengubah, dan membagikannya, termasuk untuk klien komersial, selama pemberitahuan hak cipta dan lisensinya tetap disertakan.
+
+Aset pihak ketiga punya lisensinya sendiri (lihat [`CREDITS.md`](CREDITS.md)): ikon Lucide (ISC) serta font Fraunces dan Plus Jakarta Sans (SIL Open Font License). Nama "Kedai Teduh" dan seluruh isi menu bersifat fiktif.

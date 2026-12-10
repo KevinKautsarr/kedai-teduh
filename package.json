@@ -1,7 +1,10 @@
 {
   "name": "kedai-teduh",
-  "type": "module",
   "version": "0.0.1",
+  "description": "Landing page & katalog kafe UMKM dengan pemesanan via WhatsApp (proyek portofolio).",
+  "license": "MIT",
+  "author": "KevinKautsarr",
+  "type": "module",
   "engines": {
     "node": ">=22.23.4"
   },
