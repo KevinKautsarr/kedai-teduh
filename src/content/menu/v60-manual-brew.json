@@ -1,0 +1,12 @@
+{
+  "id": "v60-manual-brew",
+  "name": "V60 Manual Brew",
+  "category": "kopi",
+  "price": 28000,
+  "description": "Biji single origin pilihan minggu ini, diseduh perlahan dengan V60.",
+  "image": "../../assets/images/menu/v60-manual-brew.jpg",
+  "tags": [
+    "Baru"
+  ],
+  "available": true
+}

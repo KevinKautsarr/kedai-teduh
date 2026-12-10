@@ -1,0 +1,10 @@
+{
+  "id": "es-jeruk-kelapa",
+  "name": "Es Jeruk Kelapa",
+  "category": "non-kopi",
+  "price": 20000,
+  "description": "Jeruk peras dan air kelapa muda. Segar untuk siang terik.",
+  "image": "../../assets/images/menu/es-jeruk-kelapa.jpg",
+  "tags": [],
+  "available": true
+}

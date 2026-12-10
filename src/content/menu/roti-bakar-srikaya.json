@@ -1,0 +1,10 @@
+{
+  "id": "roti-bakar-srikaya",
+  "name": "Roti Bakar Srikaya",
+  "category": "makanan",
+  "price": 20000,
+  "description": "Roti tebal panggang mentega dengan selai srikaya buatan sendiri.",
+  "image": "../../assets/images/menu/roti-bakar-srikaya.jpg",
+  "tags": [],
+  "available": true
+}

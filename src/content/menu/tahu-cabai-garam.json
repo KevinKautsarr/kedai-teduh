@@ -1,0 +1,10 @@
+{
+  "id": "tahu-cabai-garam",
+  "name": "Tahu Cabai Garam",
+  "category": "camilan",
+  "price": 16000,
+  "description": "Tahu goreng garing dengan bawang putih, cabai, dan daun bawang.",
+  "image": "../../assets/images/menu/tahu-cabai-garam.jpg",
+  "tags": [],
+  "available": true
+}

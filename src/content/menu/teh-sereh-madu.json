@@ -1,0 +1,10 @@
+{
+  "id": "teh-sereh-madu",
+  "name": "Teh Sereh Madu",
+  "category": "non-kopi",
+  "price": 18000,
+  "description": "Teh melati, sereh segar, dan madu hutan.",
+  "image": "../../assets/images/menu/teh-sereh-madu.jpg",
+  "tags": [],
+  "available": true
+}

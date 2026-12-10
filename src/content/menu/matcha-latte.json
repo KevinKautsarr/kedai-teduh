@@ -1,0 +1,10 @@
+{
+  "id": "matcha-latte",
+  "name": "Matcha Latte",
+  "category": "non-kopi",
+  "price": 26000,
+  "description": "Matcha Jepang dikocok halus dengan susu segar.",
+  "image": "../../assets/images/menu/matcha-latte.jpg",
+  "tags": [],
+  "available": true
+}

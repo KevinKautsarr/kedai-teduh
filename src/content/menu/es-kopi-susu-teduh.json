@@ -1,0 +1,12 @@
+{
+  "id": "es-kopi-susu-teduh",
+  "name": "Es Kopi Susu Teduh",
+  "category": "kopi",
+  "price": 22000,
+  "description": "Espresso, susu segar, dan gula aren cair. Manisnya pas, dinginnya bikin betah.",
+  "image": "../../assets/images/menu/es-kopi-susu-teduh.jpg",
+  "tags": [
+    "Best Seller"
+  ],
+  "available": true
+}

@@ -1,0 +1,12 @@
+{
+  "id": "nasi-goreng-kampung",
+  "name": "Nasi Goreng Kampung",
+  "category": "makanan",
+  "price": 32000,
+  "description": "Nasi goreng terasi, telur mata sapi, dan kerupuk udang.",
+  "image": "../../assets/images/menu/nasi-goreng-kampung.jpg",
+  "tags": [
+    "Best Seller"
+  ],
+  "available": true
+}

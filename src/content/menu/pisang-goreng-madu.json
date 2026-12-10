@@ -1,0 +1,10 @@
+{
+  "id": "pisang-goreng-madu",
+  "name": "Pisang Goreng Madu",
+  "category": "camilan",
+  "price": 18000,
+  "description": "Pisang kepok goreng renyah, disiram madu dan keju parut.",
+  "image": "../../assets/images/menu/pisang-goreng-madu.jpg",
+  "tags": [],
+  "available": true
+}

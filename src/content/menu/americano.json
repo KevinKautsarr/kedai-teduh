@@ -1,0 +1,10 @@
+{
+  "id": "americano",
+  "name": "Americano",
+  "category": "kopi",
+  "price": 20000,
+  "description": "Double shot espresso dan air panas. Bisa minta versi es.",
+  "image": "../../assets/images/menu/americano.jpg",
+  "tags": [],
+  "available": true
+}

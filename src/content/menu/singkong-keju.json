@@ -1,0 +1,10 @@
+{
+  "id": "singkong-keju",
+  "name": "Singkong Keju",
+  "category": "camilan",
+  "price": 17000,
+  "description": "Singkong rebus goreng yang empuk di dalam, gurih di luar.",
+  "image": "../../assets/images/menu/singkong-keju.jpg",
+  "tags": [],
+  "available": true
+}

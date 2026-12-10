@@ -1,0 +1,12 @@
+{
+  "id": "cokelat-rempah",
+  "name": "Cokelat Rempah",
+  "category": "non-kopi",
+  "price": 24000,
+  "description": "Cokelat pekat dengan sentuhan kayu manis dan jahe.",
+  "image": "../../assets/images/menu/cokelat-rempah.jpg",
+  "tags": [
+    "Best Seller"
+  ],
+  "available": true
+}

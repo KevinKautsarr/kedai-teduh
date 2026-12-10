@@ -1,0 +1,10 @@
+{
+  "id": "mie-nyemek",
+  "name": "Mie Nyemek",
+  "category": "makanan",
+  "price": 30000,
+  "description": "Mie kuah kental pedas manis dengan sayur dan telur.",
+  "image": "../../assets/images/menu/mie-nyemek.jpg",
+  "tags": [],
+  "available": true
+}

@@ -1,0 +1,10 @@
+{
+  "id": "kopi-tubruk-gayo",
+  "name": "Kopi Tubruk Gayo",
+  "category": "kopi",
+  "price": 18000,
+  "description": "Arabika Gayo diseduh ala tubruk. Tebal, hangat, tanpa basa-basi.",
+  "image": "../../assets/images/menu/kopi-tubruk-gayo.jpg",
+  "tags": [],
+  "available": true
+}

@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import MenuCard from './MenuCard.astro';
+import Chip from './ui/Chip.astro';
+import { CATEGORIES, CATEGORY_LABELS } from '../content.config';
+
+const order = new Map(CATEGORIES.map((c, i) => [c, i]));
+const items = (await getCollection('menu'))
+  .map((e) => e.data)
+  .sort((a, b) => order.get(a.category)! - order.get(b.category)!);
+---
+
+<section id="menu" class="scroll-mt-20 py-14 md:py-20" aria-labelledby="menu-title">
+  <div class="mx-auto max-w-[1200px] px-5 md:px-8">
+    <p class="text-sm font-semibold uppercase tracking-widest text-bata">Menu</p>
+    <h2 id="menu-title" class="mt-2 text-3xl md:text-4xl">Pilih yang bikin kamu betah</h2>
+    <p class="mt-3 max-w-[65ch] text-muted">
+      Tambahkan ke keranjang, lalu kirim pesananmu lewat WhatsApp. Kami siapkan, kamu tinggal ambil atau
+      kami antar.
+    </p>
+  </div>
+
+  <div
+    data-filter-bar
+    class="sticky top-16 z-20 mt-8 border-b border-line-soft bg-cream/95 backdrop-blur"
+  >
+    <div
+      class="mx-auto flex max-w-[1200px] gap-2 overflow-x-auto px-5 py-3 [scrollbar-width:none] md:px-8"
+      role="group"
+      aria-label="Filter kategori menu"
+    >
+      <Chip data-filter="semua" active>Semua</Chip>
+      {CATEGORIES.map((c) => <Chip data-filter={c}>{CATEGORY_LABELS[c]}</Chip>)}
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-[1200px] px-5 md:px-8">
+    <div
+      data-menu-grid
+      class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4"
+    >
+      {items.map((item) => <MenuCard item={item} />)}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initMenuFilter } from '../scripts/menu-filter';
+  initMenuFilter();
+</script>

@@ -1,0 +1,10 @@
+{
+  "id": "kue-cubit-pandan",
+  "name": "Kue Cubit Pandan",
+  "category": "camilan",
+  "price": 15000,
+  "description": "Kue cubit setengah matang aroma pandan. Habis cepat setiap sore.",
+  "image": "../../assets/images/menu/kue-cubit-pandan.jpg",
+  "tags": [],
+  "available": false
+}

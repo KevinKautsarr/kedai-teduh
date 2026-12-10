@@ -1,0 +1,10 @@
+{
+  "id": "croissant-cokelat",
+  "name": "Croissant Cokelat",
+  "category": "makanan",
+  "price": 28000,
+  "description": "Croissant mentega berlapis dengan isian cokelat hitam.",
+  "image": "../../assets/images/menu/croissant-cokelat.jpg",
+  "tags": [],
+  "available": true
+}
