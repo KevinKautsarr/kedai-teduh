@@ -1,43 +1,93 @@
-# Astro Starter Kit: Minimal
+# Kedai Teduh — Landing Page & Pemesanan via WhatsApp
 
-```sh
-npm create astro@latest -- --template minimal
+> *"Ruang teduh untuk kopi yang jujur."*
+> Studi kasus portofolio: situs satu halaman untuk kafe UMKM, dengan katalog menu, keranjang, dan pemesanan langsung ke WhatsApp, tanpa backend.
+
+**Kedai Teduh adalah bisnis fiktif untuk keperluan portofolio.**
+
+![Tampilan desktop](docs/screenshots/desktop-hero.webp)
+
+| Menu | Keranjang | Mobile |
+|---|---|---|
+| ![Menu desktop](docs/screenshots/desktop-menu.webp) | ![Keranjang desktop](docs/screenshots/desktop-keranjang.webp) | ![Hero mobile](docs/screenshots/mobile-hero.webp) |
+
+## Masalah
+
+Banyak kafe kecil hanya mengandalkan Instagram dan chat WhatsApp manual. Pelanggan bertanya "menunya apa saja? harganya berapa?" berulang kali, dan pesanan datang dalam format acak sehingga mudah salah catat.
+
+## Solusi
+
+Satu halaman yang cepat dibuka di HP:
+
+- **Katalog menu** dengan filter kategori, label *Best Seller*, dan status *Habis*.
+- **Keranjang di kartu menu**: tombol "Tambah" berubah menjadi stepper `− 2 +`, jadi jumlah bisa diatur tanpa membuka keranjang.
+- **Bar keranjang di HP** ("1 item · Rp 22.000 · Lihat Keranjang") dan keranjang berbentuk *bottom sheet*.
+- **Pesan via WhatsApp** dengan format yang selalu rapi (item, subtotal, nama, ambil/antar, catatan). Kafe tinggal membalas.
+- **Status buka/tutup langsung** dihitung di zona WIB, plus tabel jam buka yang menebalkan hari ini.
+
+## Hasil
+
+| Lighthouse (mobile) | Skor |
+|---|---|
+| Performance | 100 |
+| Accessibility | 100 |
+| Best Practices | 100 |
+| SEO | 100 |
+
+LCP 1,1 dtk · CLS 0 · TBT 80 ms (median 3 kali run Lighthouse CI). Lighthouse CI di proyek ini gagal bila skor turun di bawah 95 (SEO di bawah 100).
+
+## Keputusan teknis
+
+- **Astro statis + JS seminimal mungkin.** Tanpa framework UI: tiga skrip kecil (filter, keranjang, status buka). Tanpa JS pun menu, harga, dan lokasi tetap terbaca.
+- **Logika bisnis = fungsi murni yang dites.** `src/lib/` (format rupiah, keranjang, pesan WA, jam buka) tidak menyentuh DOM, sehingga gampang diuji dengan Vitest, termasuk kasus localStorage rusak, harga berubah, dan karakter khusus di URL WhatsApp.
+- **WhatsApp sebagai "backend".** Tidak ada server, database, atau biaya hosting. Cocok untuk UMKM.
+- **Design system berbasis token.** Semua warna, radius, bayangan, dan font berasal dari `@theme` di `src/styles/global.css`. Ada test yang gagal jika kontras warna turun di bawah WCAG AA.
+- **Aksesibel sejak awal.** Dialog native (`<dialog>` dengan fokus terkunci dan Esc), target sentuh ≥ 44px, `:focus-visible` jelas, dan animasi mati saat *reduced motion*. Semua dicek oleh test e2e.
+- **SEO lokal.** JSON-LD `CafeOrCoffeeShop` (alamat, jam buka, menu), Open Graph, sitemap, dan robots.txt.
+
+## Identitas visual
+
+| Token | Warna | Peran |
+|---|---|---|
+| `cream` | `#F6EFE4` | Latar |
+| `ink` | `#2B211C` | Teks |
+| `daun` | `#2F5D50` | Aksi utama |
+| `bata` | `#A8502E` | Label sorotan |
+| `senja` | `#E9C46A` | Badge keranjang |
+
+Tipografi: **Fraunces** (judul) + **Plus Jakarta Sans** (teks, font buatan Indonesia). Spesifikasi lengkap: [`docs/superpowers/specs/2026-12-11-kedai-teduh-visual-design.md`](docs/superpowers/specs/2026-12-11-kedai-teduh-visual-design.md).
+
+## Menjalankan
+
+```bash
+npm install
+npm run dev          # http://localhost:4321
+npm test             # unit test (Vitest)
+npm run test:e2e     # e2e desktop + mobile (Playwright, build lalu preview di port 4322)
+npm run build && npm run lhci   # anggaran Lighthouse
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Butuh Node ≥ 22. Untuk e2e pertama kali: `npx playwright install chromium`.
 
-## 🚀 Project Structure
+## Memakai untuk klien sungguhan
 
-Inside of your Astro project, you'll see the following folders and files:
+1. **Data kafe:** ubah `src/config/site.ts` (nama, nomor WhatsApp, alamat, koordinat, jam buka, Instagram, URL situs).
+2. **Menu:** satu file JSON per item di `src/content/menu/`. Skema divalidasi saat build: harga integer rupiah, deskripsi maks. 120 karakter, `available: false` untuk item habis.
+3. **Foto:** ganti gambar di `src/assets/images/` (menu 4:3, hero 4:5, tentang 4:5) dan catat sumbernya di `CREDITS.md`. Gambar saat ini adalah placeholder buatan `scripts/generate-placeholders.mjs`.
+4. Ubah juga `site` di `astro.config.mjs` dan URL di `public/robots.txt`.
+5. Hapus kalimat disclaimer fiktif di `src/components/Footer.astro`.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+## Struktur
+
 ```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+src/
+  config/site.ts         data kafe
+  content/menu/*.json    menu (content collection + zod)
+  lib/                   logika murni: format, cart, whatsapp, hours, contrast
+  scripts/               skrip klien: menu-filter, cart-ui, open-status
+  components/            Header, Hero, MenuSection, MenuCard, CartDrawer, About, Location, Faq, Footer, Seo, ui/*
+  styles/global.css      token desain
+tests/unit               Vitest
+tests/e2e                Playwright (desktop + Pixel 7)
+docs/superpowers         spesifikasi & rencana implementasi
+```
