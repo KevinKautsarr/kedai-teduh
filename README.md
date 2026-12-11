@@ -5,7 +5,7 @@
 
 **Kedai Teduh adalah bisnis fiktif untuk keperluan portofolio.**
 
-![Astro](https://img.shields.io/badge/Astro-7-2F5D50) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-2F5D50) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-2F5D50) ![Lighthouse](https://img.shields.io/badge/Lighthouse-100-2E7D4F) ![License: MIT](https://img.shields.io/badge/License-MIT-A8502E)
+![Astro](https://img.shields.io/badge/Astro-7-2F5D50) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-2F5D50) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-2F5D50) ![Lighthouse](https://img.shields.io/badge/Lighthouse-99%2B-2E7D4F) ![License: MIT](https://img.shields.io/badge/License-MIT-A8502E)
 
 ![Tampilan desktop](docs/screenshots/desktop-hero.webp)
 
@@ -31,12 +31,12 @@ Satu halaman yang cepat dibuka di HP:
 
 | Lighthouse (mobile) | Skor |
 |---|---|
-| Performance | 100 |
+| Performance | 99 |
 | Accessibility | 100 |
 | Best Practices | 100 |
 | SEO | 100 |
 
-LCP 1,1 dtk · CLS 0 · TBT 80 ms (median 3 kali run Lighthouse CI). Lighthouse CI di proyek ini gagal bila skor turun di bawah 95 (SEO di bawah 100).
+LCP 2,0 dtk · CLS 0,014 · TBT 70 ms (median 3 kali run Lighthouse CI, simulasi HP dengan 4G lambat, dengan foto asli). Lighthouse CI di proyek ini gagal bila skor turun di bawah 95 (SEO di bawah 100).
 
 ## Keputusan teknis
 
@@ -45,6 +45,7 @@ LCP 1,1 dtk · CLS 0 · TBT 80 ms (median 3 kali run Lighthouse CI). Lighthouse 
 - **WhatsApp sebagai "backend".** Tidak ada server, database, atau biaya hosting. Cocok untuk UMKM.
 - **Design system berbasis token.** Semua warna, radius, bayangan, dan font berasal dari `@theme` di `src/styles/global.css`. Ada test yang gagal jika kontras warna turun di bawah WCAG AA.
 - **Aksesibel sejak awal.** Dialog native (`<dialog>` dengan fokus terkunci dan Esc), target sentuh ≥ 44px, `:focus-visible` jelas, dan animasi mati saat *reduced motion*. Semua dicek oleh test e2e.
+- **Foto realistis dari AI, dengan pipeline yang bisa diulang.** Foto dibuat di Google Gemini dari satu gaya dasar ([`docs/image-prompts.md`](docs/image-prompts.md)) supaya meja, cahaya, dan warnanya seragam dengan palet. `npm run photos` memotong dan mengompres semuanya, dan test memastikan setiap gambar berukuran tepat dan ringan.
 - **SEO lokal.** JSON-LD `CafeOrCoffeeShop` (alamat, jam buka, menu), Open Graph, sitemap, dan robots.txt.
 
 ## Identitas visual
@@ -65,6 +66,7 @@ Tipografi: **Fraunces** (judul) + **Plus Jakarta Sans** (teks, font buatan Indon
 npm install
 npm run dev          # http://localhost:4321
 npm test             # unit test (Vitest)
+npm run photos       # pasang foto dari photos-raw/ ke src/assets/images
 npm run test:e2e     # e2e desktop + mobile (Playwright, build lalu preview di port 4322)
 npm run build && npm run lhci   # anggaran Lighthouse
 ```
@@ -75,7 +77,7 @@ Butuh Node ≥ 22. Untuk e2e pertama kali: `npx playwright install chromium`.
 
 1. **Data kafe:** ubah `src/config/site.ts` (nama, nomor WhatsApp, alamat, koordinat, jam buka, Instagram, URL situs).
 2. **Menu:** satu file JSON per item di `src/content/menu/`. Skema divalidasi saat build: harga integer rupiah, deskripsi maks. 120 karakter, `available: false` untuk item habis.
-3. **Foto:** ganti gambar di `src/assets/images/` (menu 4:3, hero 4:5, tentang 4:5) dan catat sumbernya di `CREDITS.md`. Gambar saat ini adalah placeholder buatan `scripts/generate-placeholders.mjs`.
+3. **Foto:** taruh foto asli di folder `photos-raw/` dengan nama sesuai id menu (`es-kopi-susu-teduh.jpg`, dst.) plus `hero`, `about-1`, `about-2`, lalu jalankan `npm run photos`. Skrip memotong ke ukuran yang tepat (menu 4:3, hero dan tentang 4:5), memperbaiki orientasi, dan menjaga tiap file ≤ 250 KB. Jika ada foto yang kurang, tidak ada gambar yang diubah. Catat sumber fotonya di `CREDITS.md`.
 4. Ubah juga `site` di `astro.config.mjs` dan URL di `public/robots.txt`.
 5. Hapus kalimat disclaimer fiktif di `src/components/Footer.astro`.
 
@@ -89,8 +91,11 @@ src/
   scripts/               skrip klien: menu-filter, cart-ui, open-status
   components/            Header, Hero, MenuSection, MenuCard, CartDrawer, About, Location, Faq, Footer, Seo, ui/*
   styles/global.css      token desain
+  assets/images/         foto situs (hasil npm run photos)
+scripts/                 photos.mjs (impor foto), generate-og-image.mjs
 tests/unit               Vitest
 tests/e2e                Playwright (desktop + Pixel 7)
+docs/image-prompts.md    prompt foto Gemini
 docs/superpowers         spesifikasi & rencana implementasi
 ```
 

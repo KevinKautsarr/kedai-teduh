@@ -33,10 +33,10 @@ import { site } from '../config/site';
       src={hero}
       alt="Secangkir kopi hangat di meja kayu Kedai Teduh"
       widths={[480, 720, 1000]}
-      sizes="(min-width: 1024px) 560px, 100vw"
+      sizes="(min-width: 1024px) 560px, (min-width: 768px) calc(100vw - 4rem), calc(100vw - 2.5rem)"
       loading="eager"
       fetchpriority="high"
-      class="aspect-4/3 w-full rounded-[2rem] rounded-tr-[4rem] object-cover shadow-card lg:aspect-4/5 lg:rounded-[2.5rem] lg:rounded-tr-[6rem]"
+      class="aspect-4/3 w-full rounded-[2rem] rounded-tr-[4rem] object-cover object-[50%_88%] lg:object-center shadow-card lg:aspect-4/5 lg:rounded-[2.5rem] lg:rounded-tr-[6rem]"
     />
     <div
       class="absolute -bottom-4 left-4 flex items-center gap-3 rounded-card bg-surface px-4 py-3 shadow-card-hover lg:-left-6"
