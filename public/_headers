@@ -1,0 +1,11 @@
+# Header HTTP untuk Netlify (juga dibaca Cloudflare Pages).
+
+# Aset hasil build punya hash di namanya, jadi aman di-cache selamanya.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()

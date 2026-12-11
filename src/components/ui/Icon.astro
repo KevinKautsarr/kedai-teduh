@@ -2,7 +2,7 @@
 // Ikon Lucide (ISC License), disalin sebagai SVG inline.
 export type IconName =
   | 'leaf' | 'cart' | 'plus' | 'minus' | 'x' | 'map-pin'
-  | 'clock' | 'menu' | 'instagram' | 'whatsapp';
+  | 'clock' | 'menu' | 'instagram' | 'whatsapp' | 'arrow-left';
 
 interface Props {
   name: IconName;
@@ -21,6 +21,7 @@ const paths: Record<IconName, string> = {
   menu: '<line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>',
   instagram: '<rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>',
   whatsapp: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  'arrow-left': '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
 };
 
 const { name, size = 20, class: className } = Astro.props;
