@@ -3,6 +3,8 @@
 > *"Ruang teduh untuk kopi yang jujur."*
 > Studi kasus portofolio: situs satu halaman untuk kafe UMKM, dengan katalog menu, keranjang, dan pemesanan langsung ke WhatsApp, tanpa backend.
 
+**Demo:** [kedaiteduh.vercel.app](https://kedaiteduh.vercel.app)
+
 **Kedai Teduh adalah bisnis fiktif untuk keperluan portofolio.**
 
 ![Astro](https://img.shields.io/badge/Astro-7-2F5D50) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-2F5D50) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-2F5D50) ![Lighthouse](https://img.shields.io/badge/Lighthouse-99%2B-2E7D4F) ![License: MIT](https://img.shields.io/badge/License-MIT-A8502E)

@@ -1,7 +1,7 @@
 // URL publik situs, dipakai untuk canonical, sitemap, robots.txt, dan Open Graph.
 // Urutan: SITE_URL (mis. domain sendiri) → domain produksi Vercel → fallback.
 
-export const FALLBACK_SITE_URL = 'https://kedai-teduh.vercel.app';
+export const FALLBACK_SITE_URL = 'https://kedaiteduh.vercel.app';
 
 /**
  * @param {Record<string, string | undefined>} env

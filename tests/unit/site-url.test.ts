@@ -14,7 +14,7 @@ test('SITE_URL (mis. domain sendiri) mengalahkan domain Vercel', () => {
 
 test('tanpa variabel apa pun: fallback', () => {
   expect(resolveSiteUrl({})).toBe(FALLBACK_SITE_URL);
-  expect(FALLBACK_SITE_URL).toBe('https://kedai-teduh.vercel.app');
+  expect(FALLBACK_SITE_URL).toBe('https://kedaiteduh.vercel.app');
 });
 
 test('nilai kosong diabaikan', () => {
