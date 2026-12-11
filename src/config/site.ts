@@ -9,7 +9,8 @@ export const site = {
   tagline: 'Ruang teduh untuk kopi yang jujur.',
   description:
     'Kedai Teduh, kafe rindang di Bandung. Kopi susu, manual brew, dan camilan hangat. Lihat menu dan pesan langsung lewat WhatsApp.',
-  url: 'https://kedai-teduh.netlify.app',
+  // Diisi dari `site` di astro.config.mjs (lihat src/config/site-url.mjs).
+  url: (import.meta.env.SITE ?? '').replace(/\/+$/, ''),
   whatsapp: '6281200000000',
   address: {
     street: 'Jl. Teduh Raya No. 12',

@@ -29,7 +29,7 @@ const jsonLd = {
   telephone: `+${site.whatsapp}`,
   priceRange: site.priceRange,
   servesCuisine: ['Kopi', 'Makanan Indonesia'],
-  hasMenu: `${site.url}/#menu`,
+  hasMenu: new URL('/#menu', site.url).href,
   address: {
     '@type': 'PostalAddress',
     streetAddress: site.address.street,

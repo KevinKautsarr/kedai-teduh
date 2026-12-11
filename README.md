@@ -76,14 +76,18 @@ Butuh Node ≥ 22. Untuk e2e pertama kali: `npx playwright install chromium`.
 
 ## Deploy
 
-Situs ini statis (`dist/`). Untuk Netlify, `netlify.toml` sudah mengatur perintah build, folder publish, dan versi Node; `public/_headers` mengatur cache permanen untuk aset ber-hash di `/_astro/` dan header keamanan dasar. Halaman `404.html` dipakai otomatis. Di hosting lain, sesuaikan URL di `src/config/site.ts`, `astro.config.mjs`, dan `public/robots.txt`.
+Situs ini statis (`dist/`) dan siap untuk Vercel: impor repo, pilih preset **Astro**, lalu deploy. Tidak perlu environment variable.
+
+- **URL situs otomatis.** Canonical, sitemap, `robots.txt`, dan Open Graph memakai domain produksi Vercel (`VERCEL_PROJECT_PRODUCTION_URL`). Untuk domain sendiri, isi `SITE_URL` (mis. `https://kedaiteduh.id`). Aturannya ada di `src/config/site-url.mjs`.
+- **`vercel.json`** mengatur cache permanen untuk aset ber-hash di `/_astro/` dan header keamanan dasar.
+- **`404.html`** dipakai otomatis untuk alamat yang tidak ada.
 
 ## Memakai untuk klien sungguhan
 
 1. **Data kafe:** ubah `src/config/site.ts` (nama, nomor WhatsApp, alamat, koordinat, jam buka, Instagram, URL situs).
 2. **Menu:** satu file JSON per item di `src/content/menu/`. Skema divalidasi saat build: harga integer rupiah, deskripsi maks. 120 karakter, `available: false` untuk item habis.
 3. **Foto:** taruh foto asli di folder `photos-raw/` dengan nama sesuai id menu (`es-kopi-susu-teduh.jpg`, dst.) plus `hero`, `about-1`, `about-2`, lalu jalankan `npm run photos`. Skrip memotong ke ukuran yang tepat (menu 4:3, hero dan tentang 4:5), memperbaiki orientasi, dan menjaga tiap file ≤ 250 KB. Jika ada foto yang kurang, tidak ada gambar yang diubah. Catat sumber fotonya di `CREDITS.md`.
-4. Ubah juga `site` di `astro.config.mjs` dan URL di `public/robots.txt`, lalu jalankan `npm run brand` agar favicon dan gambar pratinjau tautan ikut diperbarui.
+4. URL situs mengikuti domain Vercel secara otomatis (atau `SITE_URL` untuk domain sendiri). Jika foto hero diganti, jalankan `npm run brand` agar gambar pratinjau tautan ikut diperbarui.
 5. Hapus kalimat disclaimer fiktif di `src/components/Footer.astro`.
 
 ## Struktur
@@ -98,7 +102,7 @@ src/
   styles/global.css      token desain
   assets/images/         foto situs (hasil npm run photos)
 scripts/                 photos.mjs (impor foto), generate-brand-assets.mjs (favicon, og-image)
-public/_headers          cache & header keamanan (Netlify)
+vercel.json              cache & header keamanan
 tests/unit               Vitest
 tests/e2e                Playwright (desktop + Pixel 7)
 docs/image-prompts.md    prompt foto Gemini

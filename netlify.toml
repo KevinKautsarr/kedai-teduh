@@ -1,7 +1,0 @@
-# Konfigurasi deploy Netlify. Header HTTP ada di public/_headers.
-[build]
-  command = "npm run build"
-  publish = "dist"
-
-[build.environment]
-  NODE_VERSION = "22"

@@ -11,11 +11,11 @@ test.describe('SEO', () => {
     const desc = await page.locator('meta[name="description"]').getAttribute('content');
     expect(desc!.length).toBeGreaterThanOrEqual(120);
     expect(desc!.length).toBeLessThanOrEqual(160);
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://kedai-teduh.netlify.app/');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://kedai-teduh.vercel.app/');
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /Kedai Teduh/);
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       'content',
-      'https://kedai-teduh.netlify.app/og-image.jpg',
+      'https://kedai-teduh.vercel.app/og-image.jpg',
     );
     await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
   });
@@ -47,7 +47,7 @@ test('sitemap dan robots', async ({ request }) => {
   expect(sitemap.status()).toBe(200);
   const robots = await request.get('/robots.txt');
   expect(robots.status()).toBe(200);
-  expect(await robots.text()).toContain('Sitemap: https://kedai-teduh.netlify.app/sitemap-index.xml');
+  expect(await robots.text()).toContain('Sitemap: https://kedai-teduh.vercel.app/sitemap-index.xml');
   const og = await request.get('/og-image.jpg');
   expect(og.status()).toBe(200);
 });
@@ -71,6 +71,6 @@ test('halaman 404', async ({ page }) => {
 
 test('sitemap tidak memuat halaman 404', async ({ request }) => {
   const xml = await (await request.get('/sitemap-0.xml')).text();
-  expect(xml).toContain('<loc>https://kedai-teduh.netlify.app/</loc>');
+  expect(xml).toContain('<loc>https://kedai-teduh.vercel.app/</loc>');
   expect(xml).not.toContain('404');
 });

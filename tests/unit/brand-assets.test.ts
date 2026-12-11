@@ -30,16 +30,13 @@ test('og-image 1200×630, memakai foto, ≤ 300 KB', async () => {
   expect(statSync('public/og-image.jpg').size).toBeLessThanOrEqual(300 * 1024);
 });
 
-test('_headers: aset ber-hash di-cache permanen, header keamanan dasar ada', () => {
-  const h = readFileSync('public/_headers', 'utf8');
-  expect(h).toMatch(/\/_astro\/\*\s+Cache-Control: public, max-age=31536000, immutable/);
-  expect(h).toContain('X-Content-Type-Options: nosniff');
-  expect(h).toContain('Referrer-Policy: strict-origin-when-cross-origin');
-});
-
-test('netlify.toml: build dan folder publish', () => {
-  const t = readFileSync('netlify.toml', 'utf8');
-  expect(t).toContain('command = "npm run build"');
-  expect(t).toContain('publish = "dist"');
-  expect(t).toMatch(/NODE_VERSION = "22"/);
+test('vercel.json: aset ber-hash di-cache permanen, header keamanan dasar ada', () => {
+  const cfg = JSON.parse(readFileSync('vercel.json', 'utf8'));
+  const find = (source: string) => cfg.headers.find((h: { source: string }) => h.source === source)?.headers ?? [];
+  const get = (source: string, key: string) =>
+    find(source).find((h: { key: string }) => h.key === key)?.value;
+  expect(get('/_astro/(.*)', 'Cache-Control')).toBe('public, max-age=31536000, immutable');
+  expect(get('/(.*)', 'X-Content-Type-Options')).toBe('nosniff');
+  expect(get('/(.*)', 'Referrer-Policy')).toBe('strict-origin-when-cross-origin');
+  expect(get('/(.*)', 'X-Frame-Options')).toBe('SAMEORIGIN');
 });
