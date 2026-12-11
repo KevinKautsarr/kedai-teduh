@@ -1,6 +1,6 @@
 // Spesifikasi foto situs dan impor foto mentah (mis. dari Gemini) ke src/assets/images.
 import { readdirSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
@@ -41,17 +41,26 @@ export function findRaw(rawDir, name) {
 }
 
 async function encode(rawPath, { width, height }) {
+  const file = `photos-raw/${basename(rawPath)}`;
   const base = sharp(rawPath).rotate().resize(width, height, { fit: 'cover', position: 'centre' });
-  let out;
   for (const quality of QUALITIES) {
-    out = await base.clone().jpeg({ quality, mozjpeg: true }).toBuffer();
-    if (out.length <= MAX_BYTES) break;
+    let out;
+    try {
+      out = await base.clone().jpeg({ quality, mozjpeg: true }).toBuffer();
+    } catch (err) {
+      throw new Error(`Gagal membaca ${file}: ${err.message}`);
+    }
+    if (out.length <= MAX_BYTES) return out;
   }
-  return out;
+  throw new Error(
+    `${file} tetap di atas 250 KB walau kualitas diturunkan ke ${QUALITIES.at(-1)}. Buat ulang fotonya dengan detail lebih sedikit.`,
+  );
 }
 
 /**
  * Impor semua foto. Jika ada yang hilang, tidak ada file yang ditulis.
+ * Melempar Error (yang menyebut nama file) jika foto rusak atau tidak bisa di bawah 250 KB;
+ * dalam kasus itu pun tidak ada file yang ditulis.
  * @param {{ rawDir: string; rootDir?: string; specs?: PhotoSpec[] }} opts
  * @returns {Promise<{ written: string[]; missing: string[] }>}
  */

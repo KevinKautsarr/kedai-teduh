@@ -1,4 +1,4 @@
-import { mkdtempSync, mkdirSync, existsSync, statSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, existsSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
@@ -95,4 +95,35 @@ test('keluaran ≤ 250 KB', async () => {
   await sharp(noisy).jpeg({ quality: 95 }).toFile(join(raw, 'big.jpg'));
   await importPhotos({ rawDir: raw, rootDir: root, specs: [{ name: 'big', dest: 'menu/big.jpg', width: 1200, height: 900 }] });
   expect(statSync(join(root, 'menu/big.jpg')).size).toBeLessThanOrEqual(250 * 1024);
+});
+
+test('foto yang tetap > 250 KB: gagal, menyebut namanya, tidak menulis apa pun', async () => {
+  const raw = tmp();
+  const root = tmp();
+  await solid(100, 100, '#2F5D50').jpeg().toFile(join(raw, 'ok.jpg'));
+  await sharp({
+    create: { width: 1200, height: 900, channels: 3, noise: { type: 'gaussian', mean: 128, sigma: 90 } },
+  })
+    .png()
+    .toFile(join(raw, 'bising.png'));
+  const specs = [
+    { name: 'ok', dest: 'ok.jpg', width: 40, height: 30 },
+    { name: 'bising', dest: 'bising.jpg', width: 1200, height: 900 },
+  ];
+  await expect(importPhotos({ rawDir: raw, rootDir: root, specs })).rejects.toThrow(/bising\.png.*250 KB/);
+  expect(existsSync(join(root, 'ok.jpg'))).toBe(false);
+  expect(existsSync(join(root, 'bising.jpg'))).toBe(false);
+});
+
+test('file mentah rusak: gagal dengan nama file, tidak menulis apa pun', async () => {
+  const raw = tmp();
+  const root = tmp();
+  await solid(100, 100, '#2F5D50').jpeg().toFile(join(raw, 'ok.jpg'));
+  writeFileSync(join(raw, 'rusak.jpg'), '<html>bukan gambar</html>');
+  const specs = [
+    { name: 'ok', dest: 'ok.jpg', width: 40, height: 30 },
+    { name: 'rusak', dest: 'rusak.jpg', width: 40, height: 30 },
+  ];
+  await expect(importPhotos({ rawDir: raw, rootDir: root, specs })).rejects.toThrow(/Gagal membaca photos-raw\/rusak\.jpg/);
+  expect(existsSync(join(root, 'ok.jpg'))).toBe(false);
 });

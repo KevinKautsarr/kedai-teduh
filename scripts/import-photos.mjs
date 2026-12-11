@@ -3,7 +3,15 @@ import { join } from 'node:path';
 import { importPhotos } from './photos.mjs';
 
 const rawDir = join(process.cwd(), 'photos-raw');
-const { written, missing } = await importPhotos({ rawDir });
+let result;
+try {
+  result = await importPhotos({ rawDir });
+} catch (err) {
+  console.error(err.message);
+  console.error('Tidak ada gambar yang diubah.');
+  process.exit(1);
+}
+const { written, missing } = result;
 
 if (missing.length > 0) {
   console.error(`Foto belum ada di photos-raw/: ${missing.join(', ')}`);
